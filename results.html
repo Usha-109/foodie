@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Recipe Results</title>
+
+<style>
+body { font-family: Arial; padding: 30px; }
+
+.recipe-box {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  align-items: center;
+}
+
+.recipe-box img {
+  width: 300px;
+  border-radius: 10px;
+}
+
+button {
+  background: #e88c85;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Recipe Results</h2>
+
+<div id="results"></div>
+
+<script>
+
+const recipes = [
+  {
+    name: "Classic Tomato Pasta",
+    desc: "A simple pasta dish with fresh tomatoes, basil, and garlic.",
+    img: "https://images.unsplash.com/photo-1498837167922-ddd27525d352"
+  },
+  {
+    name: "Onion Egg Frittata",
+    desc: "Quick and easy egg recipe with onions.",
+    img: "https://images.unsplash.com/photo-1512058564366-c9e3e0469d86"
+  }
+];
+
+function loadResults() {
+  let container = document.getElementById("results");
+
+  recipes.forEach((r, index) => {
+    container.innerHTML += `
+      <div class="recipe-box">
+        <div>
+          <h3>${r.name}</h3>
+          <p>${r.desc}</p>
+          <button onclick="viewRecipe(${index})">View Recipes</button>
+        </div>
+        <img src="${r.img}">
+      </div>
+    `;
+  });
+}
+
+function viewRecipe(index) {
+  localStorage.setItem("selectedRecipe", index);
+  window.location.href = "view.html";
+}
+
+loadResults();
+
+
+</script>
+
+</body>
+</html>

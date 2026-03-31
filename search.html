@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Search Recipes</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  padding: 0;
+  background: #f2f2f2;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: #f5f2f2;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #d60000;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  position: relative;
+}
+
+.nav-links a:hover {
+  color: #d60000;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: #d60000;
+  left: 0;
+  bottom: -3px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Right section */
+.right input {
+  padding: 6px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.right button {
+  background: #d60000;
+  color: white;
+  border: none;
+  padding: 7px 15px;
+  margin-left: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* ===== SEARCH BOX ===== */
+#searchBox {
+  width: 60%;
+  padding: 10px;
+  margin: 20px auto;
+  display: block;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* ===== RECIPES GRID ===== */
+.recipes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  padding: 20px;
+}
+
+.recipe {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+.recipe img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="logo">Recipe Finder</div>
+
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Recipes</a></li>
+    <li><a href="#">Categories</a></li>
+    <li><a href="#">Ingredients</a></li>
+  </ul>
+
+  <div class="right">
+    <input type="text" placeholder="Search..." onclick="focusMainSearch()">
+    <a href="#">👤</a>
+    <button>Login</button>
+  </div>
+</nav>
+
+<!-- ===== MAIN SEARCH ===== -->
+<input type="text" id="searchBox" placeholder="Search recipes..." onkeyup="searchRecipes()">
+
+<!-- ===== RESULTS ===== -->
+<div class="recipes" id="results"></div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+
+// 📌 Recipe Data
+const recipes = [
+  { name: "Veg Biryani", category: "veg", ingredients: "rice vegetables masala" },
+  { name: "Chicken Biryani", category: "non veg", ingredients: "chicken rice masala" },
+  { name: "Pasta", category: "veg", ingredients: "pasta cheese tomato" },
+  { name: "Egg Fried Rice", category: "non veg", ingredients: "egg rice" },
+  { name: "Paneer Butter Masala", category: "veg", ingredients: "paneer butter" },
+  { name: "Noodles", category: "veg", ingredients: "noodles vegetables" }
+];
+
+// 🔍 Show all recipes initially
+window.onload = function () {
+  displayRecipes(recipes);
+};
+
+// 🔍 Display Function
+function displayRecipes(list) {
+  const resultDiv = document.getElementById("results");
+  resultDiv.innerHTML = "";
+
+  list.forEach(recipe => {
+    resultDiv.innerHTML += `
+      <div class="recipe">
+        <img src="https://source.unsplash.com/300x200/?${recipe.name}">
+        <h3>${recipe.name}</h3>
+        <p>${recipe.category}</p>
+      </div>
+    `;
+  });
+}
+
+// 🔍 Search Function
+function searchRecipes() {
+  const input = document.getElementById("searchBox").value.toLowerCase();
+
+  const filtered = recipes.filter(recipe =>
+    recipe.name.toLowerCase().includes(input) ||
+    recipe.category.toLowerCase().includes(input) ||
+    recipe.ingredients.toLowerCase().includes(input)
+  );
+
+  displayRecipes(filtered);
+}
+
+// 🔍 Navbar search click → focus main search
+function focusMainSearch() {
+  document.getElementById("searchBox").focus();
+}
+
+</script>
+
+</body>
+</html>
+
+

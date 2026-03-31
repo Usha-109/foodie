@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Saved Recipes</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: #f8f4f4;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 20px;
+  color: #d60000;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+  position: relative;
+  padding: 5px;
+  transition: color 0.3s ease;
+}
+
+/* 🔴 Hover Color Change */
+.nav-links li a:hover {
+  color: #d60000;
+}
+
+/* 🔴 Underline Animation */
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: #d60000;
+  left: 0;
+  bottom: 0;
+  transition: width 0.3s ease;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+/* Active menu (Home default red) */
+.nav-links li a.active {
+  color: #d60000;
+}
+
+.nav-links li a.active::after {
+  width: 100%;
+}
+
+/* Right side */
+.right input {
+  padding: 6px 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.loginBtn {
+  background: #d60000;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  margin-left: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: #f5f2f2;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #d60000;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  position: relative;
+  transition: 0.3s;
+}
+
+/* Hover color */
+.nav-links a:hover {
+  color: #d60000;
+}
+
+/* Underline animation */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: #d60000;
+  left: 0;
+  bottom: -3px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Active link */
+.active {
+  color: #d60000;
+}
+
+.active::after {
+  width: 100%;
+}
+
+/* Right section */
+.right input {
+  padding: 6px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.login {
+  background: #d60000;
+  color: white;
+  border: none;
+  padding: 7px 15px;
+  margin-left: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+    h1 {
+      text-align: center;
+    }
+
+    .recipe-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 15px auto;
+      max-width: 400px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .recipe-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin-top: 10px;
+      border: none;
+      background: red;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+    
+  <header>
+  <nav class="navbar">
+    <div class="logo">Recipe Finder</div>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="recipe.html">Recipes</a></li>
+      <li><a href="categories.html">Categories</a></li>
+      <li><a href="ingredient.html">Ingredients Search</a></li>
+    </ul>
+
+   <div class="right">
+  <input type="text" id="searchBox" placeholder="Search recipes..." 
+         onfocus="goToSearch()">
+
+      <!-- Profile Icon -->
+       <a href="profile.html">
+  <i class="fas fa-user profile-icon"></i>
+</a>
+
+      <!-- ✅ LOGIN BUTTON (Go to login.html) --> 
+       <a href="login.html"> 
+        <button>Login </button> 
+      </a>
+    </div>
+  </nav>
+</header>
+
+<h1>❤️ Saved Recipes</h1>
+
+<div id="savedRecipes"></div>
+
+<script>
+
+// get container
+let container = document.getElementById("savedRecipes");
+
+// get saved recipes
+let savedRecipes = JSON.parse(localStorage.getItem("savedRecipes")) || [];
+
+// display recipes
+function displayRecipes() {
+  if (savedRecipes.length === 0) {
+    container.innerHTML = "<p style='text-align:center'>No saved recipes yet!</p>";
+    return;
+  }
+
+  container.innerHTML = savedRecipes.map((recipe, index) => `
+    <div class="recipe-card">
+      <img src="${recipe.img}">
+      <h2>${recipe.name}</h2>
+      <p><b>Time:</b> ${recipe.time}</p>
+      <p><b>Difficulty:</b> ${recipe.difficulty}</p>
+      <button onclick="removeRecipe(${index})">❌ Remove</button>
+    </div>
+  `).join("");
+}
+
+// remove function
+function removeRecipe(index) {
+  savedRecipes.splice(index, 1);
+  localStorage.setItem("savedRecipes", JSON.stringify(savedRecipes));
+  displayRecipes();
+}
+
+// load data
+displayRecipes();
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+

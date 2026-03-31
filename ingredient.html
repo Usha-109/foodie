@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ingredients Search</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* ===== BODY ===== */
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #f5f5f5;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: #fff;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+}
+
+.nav-links .active {
+  color: #d60000;
+}
+
+/* ===== MAIN ===== */
+.container {
+  padding: 50px;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+/* ===== INPUT ===== */
+input {
+  width: 300px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* ===== BUTTON ===== */
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #d60000;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ===== RESULTS ===== */
+.results {
+  margin-top: 30px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.result-card {
+  width: 220px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.result-card:hover {
+  transform: scale(1.05);
+}
+
+.result-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.result-card h3 {
+  padding: 10px;
+}
+
+
+/* ===== FOOTER ===== */
+/* ===== FOOTER ===== */
+.footer {
+  background: #EB9B94;
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+/* Center everything */
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Links */
+.footer-links {
+  display: flex;
+  gap: 25px;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* Icons BELOW links */
+.social-icons {
+  display: flex;
+  gap: 20px;
+}
+
+.social-icons i {
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.social-icons i:hover {
+  transform: scale(1.2);
+}
+
+/* Bottom text */
+.footer-bottom {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+button { 
+  padding: 8px 12px; 
+  cursor: pointer; 
+  background:red; 
+  border: none; 
+  color: white; 
+  border-radius: 5px;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+ 
+  <header>
+  <nav class="navbar">
+    <div class="logo">Recipe Finder</div>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="recipe.html">Recipes</a></li>
+      <li><a href="categories.html">Categories</a></li>
+      <li><a href="ingredient.html">Ingredients Search</a></li>
+    </ul>
+
+   <div class="right">
+  <input type="text" id="searchBox" placeholder="Search recipes..." 
+         onfocus="goToSearch()">
+
+      <!-- Profile Icon -->
+       <a href="profile.html">
+  <i class="fas fa-user profile-icon"></i>
+</a>
+
+      <!-- ✅ LOGIN BUTTON (Go to login.html) --> 
+       <a href="login.html"> 
+        <button>Login </button> 
+      </a>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== CONTENT ===== -->
+<div class="container">
+
+  <h1>Search Recipes by Ingredients</h1>
+
+  <p>Enter ingredients you have</p>
+
+  <input type="text" id="ingredientInput" placeholder="tomato, onion, egg, veg salad">
+
+  <br>
+  <button onclick="findRecipes()">Find Recipes</button>
+
+  <!-- RESULTS -->
+  <div id="results" class="results"></div>
+
+</div>
+
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+
+  <div class="footer-content">
+
+    <!-- Links -->
+    <div class="footer-links">
+      <a href="#">About Us</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+
+    <!-- Social Icons -->
+    <div class="social-icons">
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-whatsapp"></i>
+      <i class="fab fa-facebook"></i>
+      <i class="fab fa-twitter"></i>
+    </div>
+
+  </div>
+
+  <!-- Bottom -->
+  <p class="footer-bottom">
+    @2024 Recipe Finder. All rights reserved
+  </p>
+
+</footer>
+
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+
+const recipes = [
+  {
+    name: "Tomato Omelette",
+    ingredients: ["tomato", "egg", "onion"],
+    img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d"
+  },
+  {
+    name: "Veg Salad",
+    ingredients: ["tomato", "onion", "carrot"],
+    img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c"
+  },
+  {
+    name: "Chicken Curry",
+    ingredients: ["chicken", "onion", "spices"],
+    img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1"
+  },
+  {
+    name: "Egg ",
+    ingredients: ["egg", "rice", "onion"],
+    img: "image/Depth 7, Frame 0 (21).jpg"
+  }
+];
+
+// ✅ SEARCH FUNCTION
+function findRecipes() {
+  let input = document.getElementById("ingredientInput").value.toLowerCase();
+
+  if (input.trim() === "") {
+    alert("Please enter ingredients!");
+    return;
+  }
+
+  let userIngredients = input.split(",").map(i => i.trim());
+
+  let resultsDiv = document.getElementById("results");
+  resultsDiv.innerHTML = "";
+
+  let found = false;
+
+  recipes.forEach(recipe => {
+
+    let match = userIngredients.some(ing =>
+      recipe.ingredients.includes(ing)
+    );
+
+    if (match) {
+      found = true;
+
+      resultsDiv.innerHTML += `
+        <div class="result-card">
+          <img src="${recipe.img}" onclick='viewRecipe(${JSON.stringify(recipe)})'>
+          <h3>${recipe.name}</h3>
+          <button onclick='viewRecipe(${JSON.stringify(recipe)})'>View</button>
+        </div>
+      `;
+    }
+  });
+
+  if (!found) {
+    resultsDiv.innerHTML = "<p>No recipes found 😢</p>";
+  }
+}
+
+// ✅ SAVE FULL RECIPE + REDIRECT
+function viewRecipe(recipe) {
+  localStorage.setItem("recipe", JSON.stringify(recipe));
+  window.location.href = "update.html";
+}
+
+</script>
+
+</body>
+</html>
